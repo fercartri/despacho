@@ -193,7 +193,7 @@ export default function GuestBooksClient({
       <header className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Catálogo</h1>
-          <p className="text-sm text-gray-500 mt-1">Vista de invitado · Solo lectura</p>
+          <p className="text-sm text-gray-500 mt-1">Vista de invitado</p>
         </div>
 
         <Link
