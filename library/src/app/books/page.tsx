@@ -17,6 +17,7 @@ export default async function BooksPage({
     genre?: string; 
     publisher?: string;
     module?: string;
+    status?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -29,6 +30,7 @@ export default async function BooksPage({
   const selectedGenres = params?.genre ? params.genre.split(",") : [];
   const selectedPublishers = params?.publisher ? params.publisher.split(",") : [];
   const selectedModules = params?.module ? params.module.split(",") : [];
+  const selectedStatuses = params?.status ? params.status.split(",") : [];
 
   const PAGE_SIZE = 20;
   const currentPage = Number(params?.page) || 1;
@@ -80,6 +82,9 @@ export default async function BooksPage({
   }
   if (selectedModules.length > 0) {
     allBooks = allBooks.filter(b => b.shelf_modules?.name && selectedModules.includes(b.shelf_modules.name));
+  }
+  if (selectedStatuses.length > 0) {
+    allBooks = allBooks.filter(b => b.status && selectedStatuses.includes(b.status));
   }
   if (selectedAuthors.length > 0) {
     allBooks = allBooks.filter(b => {
@@ -171,6 +176,7 @@ export default async function BooksPage({
     if (params?.genre) p.set("genre", params.genre);
     if (params?.publisher) p.set("publisher", params.publisher);
     if (params?.module) p.set("module", params.module);
+    if (params?.status) p.set("status", params.status);
     if (targetBookId) p.set("bookId", targetBookId);
     const str = p.toString();
     return `/books${str ? `?${str}` : ""}`;

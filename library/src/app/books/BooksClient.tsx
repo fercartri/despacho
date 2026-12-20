@@ -27,6 +27,8 @@ export type FullBook = {
   book_genres: { genres: { name: string } | null }[]
 }
 
+const STATUS_OPTIONS = ['Disponible', 'Prestado']
+
 export default function BooksClient({ 
   books, 
   targetBook, 
@@ -72,6 +74,9 @@ export default function BooksClient({
   const [selectedModules, setSelectedModules] = useState<string[]>(
     searchParams.get('module') ? searchParams.get('module')!.split(',') : []
   )
+  const [selectedStatuses, setSelectedStatuses] = useState<string[]>(
+    searchParams.get('status') ? searchParams.get('status')!.split(',') : []
+  )
 
   useEffect(() => {
     if (targetBook) {
@@ -109,6 +114,7 @@ export default function BooksClient({
     genre?: string[];
     series?: string[];
     module?: string[];
+    status?: string[];
   }) => {
     startTransition(() => {
       const params = new URLSearchParams(searchParams.toString());
@@ -120,6 +126,7 @@ export default function BooksClient({
         genre: updatedFilters.genre ?? selectedGenres,
         series: updatedFilters.series ?? selectedSeries,
         module: updatedFilters.module ?? selectedModules,
+        status: updatedFilters.status ?? selectedStatuses,
       };
 
       Object.entries(filtersMap).forEach(([key, values]) => {
@@ -156,7 +163,7 @@ export default function BooksClient({
     item: string, 
     list: string[], 
     setList: (val: string[]) => void, 
-    filterKey: 'author' | 'publisher' | 'genre' | 'series' | 'module'
+    filterKey: 'author' | 'publisher' | 'genre' | 'series' | 'module' | 'status'
   ) => {
     const updatedList = list.includes(item) 
       ? list.filter(i => i !== item) 
@@ -172,15 +179,22 @@ export default function BooksClient({
     setSelectedGenres([]);
     setSelectedSeries([]);
     setSelectedModules([]);
+    setSelectedStatuses([]);
 
     startTransition(() => {
       const params = new URLSearchParams(searchParams.toString());
-      ['author', 'publisher', 'genre', 'series', 'module'].forEach(k => params.delete(k));
+      ['author', 'publisher', 'genre', 'series', 'module', 'status'].forEach(k => params.delete(k));
       router.replace(`/books${params.toString() ? `?${params.toString()}` : ''}`, { scroll: false });
     });
   };
 
-  const activeFiltersCount = selectedAuthors.length + selectedPublishers.length + selectedGenres.length + selectedSeries.length + selectedModules.length;
+  const activeFiltersCount =
+    selectedAuthors.length +
+    selectedPublishers.length +
+    selectedGenres.length +
+    selectedSeries.length +
+    selectedModules.length +
+    selectedStatuses.length;
 
   return (
     <div className="max-w-7xl mx-auto">
@@ -260,7 +274,7 @@ export default function BooksClient({
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
             
             {/* 1. FILTRO AUTOR */}
             <div className="relative">
@@ -393,6 +407,32 @@ export default function BooksClient({
                     </label>
                   ))}
                   {allModules.length === 0 && <p className="text-xs text-gray-400 p-2 text-center">No hay módulos</p>}
+                </div>
+              )}
+            </div>
+
+            {/* 6. FILTRO ESTADO */}
+            <div className="relative">
+              <button
+                onClick={() => setOpenDropdown(openDropdown === 'status' ? null : 'status')}
+                className="w-full flex justify-between items-center px-3.5 py-2 text-xs font-medium bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 text-gray-700"
+              >
+                <span className="truncate">Estado {selectedStatuses.length > 0 && `(${selectedStatuses.length})`}</span>
+                <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+              </button>
+              {openDropdown === 'status' && (
+                <div className="absolute z-20 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-48 overflow-y-auto p-2 space-y-1">
+                  {STATUS_OPTIONS.map(st => (
+                    <label key={st} className="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-50 rounded text-xs cursor-pointer text-gray-700">
+                      <input
+                        type="checkbox"
+                        checked={selectedStatuses.includes(st)}
+                        onChange={() => toggleFilterItem(st, selectedStatuses, setSelectedStatuses, 'status')}
+                        className="rounded border-gray-300 text-gray-900 focus:ring-gray-900 w-3.5 h-3.5"
+                      />
+                      <span className="truncate">{st}</span>
+                    </label>
+                  ))}
                 </div>
               )}
             </div>
