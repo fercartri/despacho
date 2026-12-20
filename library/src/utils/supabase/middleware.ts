@@ -27,13 +27,17 @@ export async function updateSession(request: NextRequest) {
   // Comprobamos si hay un usuario activo
   const { data: { user } } = await supabase.auth.getUser()
 
-  // SI NO HAY USUARIO y no está intentando ir a la página de login se redirige a /login
-  if (!user && !request.nextUrl.pathname.startsWith('/login')) {
+  const pathname = request.nextUrl.pathname
+  const isPublicRoute =
+    pathname.startsWith('/login') || pathname.startsWith('/catalogo')
+
+  // SI NO HAY USUARIO y no está intentando ir a una ruta pública, se redirige a /login
+  if (!user && !isPublicRoute) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)
   }
 
-  // Si está logueado (o está en /login), le dejamos continuar
+  // Si está logueado (o está en una ruta pública), le dejamos continuar
   return supabaseResponse
 }

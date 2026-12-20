@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { login } from './actions'
 
 export default async function LoginPage({ 
@@ -52,11 +53,21 @@ export default async function LoginPage({
 
           <button
             type="submit"
-            className="w-full mt-4 bg-gray-900 text-white py-2 px-4 rounded-md hover:bg-gray-800 transition-colors font-medium"
+            className="w-full mt-4 bg-gray-900 text-white py-2 px-4 rounded-md hover:bg-gray-800 transition-colors font-medium cursor-pointer"
           >
             Entrar
           </button>
         </form>
+
+        {/* Acceso directo como invitado sin cuenta */}
+        <div className="mt-6 pt-6 border-t border-gray-200 text-center">
+          <Link
+            href="/catalogo"
+            className="w-full inline-flex items-center justify-center py-2 px-4 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-gray-50 hover:bg-gray-100 transition-colors"
+          >
+            Entrar como invitado
+          </Link>
+        </div>
       </div>
     </main>
   )
