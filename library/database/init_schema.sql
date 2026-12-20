@@ -105,6 +105,28 @@ CREATE POLICY "Acceso logueados" ON books FOR ALL USING (auth.role() = 'authenti
 CREATE POLICY "Acceso logueados" ON book_authors FOR ALL USING (auth.role() = 'authenticated');
 CREATE POLICY "Acceso logueados" ON book_genres FOR ALL USING (auth.role() = 'authenticated');
 
+-- Permitir lectura pública (rol anon) en las tablas necesarias para el catálogo
+CREATE POLICY "Lectura publica invitados" ON books
+  FOR SELECT TO anon USING (true);
+
+CREATE POLICY "Lectura publica invitados" ON authors
+  FOR SELECT TO anon USING (true);
+
+CREATE POLICY "Lectura publica invitados" ON publishers
+  FOR SELECT TO anon USING (true);
+
+CREATE POLICY "Lectura publica invitados" ON genres
+  FOR SELECT TO anon USING (true);
+
+CREATE POLICY "Lectura publica invitados" ON series
+  FOR SELECT TO anon USING (true);
+
+CREATE POLICY "Lectura publica invitados" ON book_authors
+  FOR SELECT TO anon USING (true);
+
+CREATE POLICY "Lectura publica invitados" ON book_genres
+  FOR SELECT TO anon USING (true);
+
 -- ==========================================
 -- EJEMPLOS DE AUTORES
 -- ==========================================
